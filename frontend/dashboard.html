@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대시보드 - 구독 관리</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">구독 관리</a>
+      <a href="dashboard.html" class="current">대시보드</a>
+      <a href="list.html">구독 목록</a>
+      <a href="form.html" id="nav-form">등록하기</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="error-box" class="error-box" hidden></div>
+
+    <div class="totals">
+      <div class="card">
+        <div class="label">월평균 구독료</div>
+        <div class="amount" id="monthly-average">-</div>
+        <div class="hint">해지한 구독 제외, 연간 결제는 12로 나눈 금액</div>
+      </div>
+      <div class="card">
+        <div class="label">1년 예상 지출</div>
+        <div class="amount" id="yearly-total">-</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>카테고리별 지출</h2>
+      <div class="chart-area" id="chart-area">
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        <div id="category-detail"></div>
+      </div>
+      <div class="empty" id="chart-empty" hidden>이용 중인 구독이 없습니다</div>
+    </div>
+
+    <div class="card">
+      <h2>곧 결제될 구독</h2>
+      <div id="soon-list"></div>
+    </div>
+  </main>
+
+  <!-- 순서 중요: chart.umd.js → common.js → api.js → main.js -->
+  <script src="js/chart.umd.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

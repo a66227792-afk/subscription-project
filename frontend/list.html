@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>구독 목록 - 구독 관리</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+      <header>
+    <nav>
+      <a href="index.html" class="logo">구독 관리</a>
+      <a href="dashboard.html">대시보드</a>
+      <a href="list.html" class="current">구독 목록</a>
+      <a href="form.html" id="nav-form">등록하기</a>
+    </nav>
+  </header>
+  <main>
+    <div id="error-box" class="error-box" hidden></div>
+    <h1>구독 목록</h1>
+
+    <div class="filters" id="filters">
+      <button data-status="all" class="selected">전체</button>
+      <button data-status="active">이용 중</button>
+      <button data-status="canceled">해지</button>
+    </div>
+
+    <div class="grid" id="card-list"></div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>
