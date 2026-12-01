@@ -41,7 +41,18 @@ def test_complete_subscription_flow() -> None:
 
         one_item = client.get(f"/subscriptions/{monthly_id}").json()
         assert one_item["price"] == 17000
-
+        assert client.get("/subscriptions/summary").json() == {
+            "monthly_average": 27000,
+            "yearly_total": 324000,
+            "active_count": 2,
+            "by_category": {
+                "영상": 17000,
+                "음악": 0,
+                "쇼핑": 0,
+                "기타": 10000,
+            },
+        }
+        
         updated = {**MONTHLY, "price": 18000}
         update_response = client.put(
             f"/subscriptions/{monthly_id}",
@@ -94,3 +105,5 @@ def test_input_validation() -> None:
         assert client.post("/subscriptions", json=invalid).status_code == 422
 
         assert client.get("/subscriptions?status=wrong").status_code == 422
+        invalid = {**MONTHLY, "next_payment_date": "2024-12-32"}
+        assert client.post("/subscriptions", json=invalid).status_code == 422
