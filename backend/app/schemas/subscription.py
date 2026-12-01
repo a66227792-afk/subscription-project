@@ -17,8 +17,8 @@ class Category(str, Enum):
 
 
 class SubscriptionBase(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
-    price: int = Field(gt=0)
+    name: str = Field(min_length=1, max_length=30)
+    price: int = Field(ge=1, le=1_000_000)
     cycle: BillingCycle
     next_payment_date: date
     category: Category
@@ -51,4 +51,11 @@ class SubscriptionResponse(SubscriptionBase):
     canceled: bool
     created_at: datetime
     updated_at: datetime
+
+
+class SubscriptionSummaryResponse(BaseModel):
+    monthly_average: int
+    yearly_total: int
+    active_count: int
+    by_category: dict[str, int]
 

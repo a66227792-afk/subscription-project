@@ -7,4 +7,12 @@ __pycache__/
 .vscode/
 node_modules/
 dist/
-
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.pem
+*.key

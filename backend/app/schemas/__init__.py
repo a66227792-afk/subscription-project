@@ -4,6 +4,7 @@ from app.schemas.subscription import (
     SubscriptionCreate,
     SubscriptionResponse,
     SubscriptionRestoreRequest,
+    SubscriptionSummaryResponse,
     SubscriptionUpdate,
 )
 
@@ -13,6 +14,7 @@ __all__ = [
     "SubscriptionCreate",
     "SubscriptionResponse",
     "SubscriptionRestoreRequest",
+    "SubscriptionSummaryResponse",
     "SubscriptionUpdate",
 ]
 

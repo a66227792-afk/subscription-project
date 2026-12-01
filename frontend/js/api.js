@@ -3,7 +3,7 @@
 // =====================================================
 // true  : 서버 없이 가짜 데이터로 동작 (연결 전)
 // false : 진짜 서버에 요청 (연결 후, GitHub에는 false로 올린다)
-const USE_MOCK = true;
+const USE_MOCK = false;
 
 // 화면과 API가 같은 서버에서 나오므로 비워 둔다
 const API_BASE = "";
